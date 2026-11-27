@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Assessment Practice + Verity · Caroline</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0b09;--ink2:#35302a;--ink3:#7a7468;
+  --bg:#f8f5f0;--s2:#ede9e0;--s3:#ddd8cc;
+  --acc:#1a6a52;--al:#e5f2ed;
+  --ok:#1a6248;--okl:#e2f2eb;
+  --warn:#7a5800;--warnl:#fff8e1;
+  --err:#9a1a1a;--errl:#fceaea;
+  --purple:#5c3d8f;--purplel:#f0ebff;
+  --serif:"DM Serif Display",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);margin:0;line-height:1.7}
+.hero{background:var(--ink);padding:2.2rem 2rem 1.8rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(26,106,82,.08);pointer-events:none}
+.hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.ey{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(26,106,82,.7);margin-bottom:.4rem}
+.h1{font-family:var(--serif);font-size:clamp(1.7rem,4.5vw,2.5rem);color:white;line-height:1.1;margin-bottom:.5rem}
+.h1 em{font-style:italic;color:#7fdbc4}
+.sub{font-size:13px;color:rgba(255,255,255,.4);max-width:560px;line-height:1.6}
+.timer-hero{margin-top:.8rem;display:inline-flex;align-items:center;gap:8px;background:rgba(26,106,82,.15);border:1px solid rgba(26,106,82,.3);border-radius:100px;padding:5px 14px}
+.timer-hero span{font-size:12px;font-weight:600;color:#7fdbc4}
+.timer-hero .t{font-size:14px;font-weight:700;color:white;font-variant-numeric:tabular-nums}
+
+.nav{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:100}
+.nw{max-width:900px;margin:0 auto;display:flex;overflow-x:auto;padding:0 2rem}
+.tab{font-family:var(--sans);font-size:12px;font-weight:500;padding:.8rem 13px;border:none;background:transparent;color:rgba(255,255,255,.35);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .15s}
+.tab:hover{color:rgba(255,255,255,.7)}
+.tab.on{color:white;border-bottom-color:var(--acc)}
+
+.page{display:none;max-width:900px;margin:0 auto;padding:2.2rem 1.5rem 5rem}
+.page.on{display:block}
+.sl{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.sl::after{content:"";flex:1;height:.5px;background:var(--s3)}
+.sl.purple{color:var(--purple)}
+.sl.purple::after{background:rgba(92,61,143,.2)}
+
+.tip{padding:.85rem 1.1rem;border-radius:10px;margin-bottom:1.3rem;border:1px solid transparent;font-size:13px;line-height:1.6}
+.tip.warn{background:var(--warnl);border-color:rgba(122,88,0,.12);color:var(--warn)}
+.tip.purple{background:var(--purplel);border-color:rgba(92,61,143,.15);color:var(--purple)}
+.tip strong{font-weight:700}
+
+/* Score bar */
+.score-bar{background:white;border:1px solid var(--s3);border-radius:10px;padding:.8rem 1.2rem;display:flex;align-items:center;gap:14px;margin-bottom:1.5rem}
+.score-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3)}
+.score-track{flex:1;height:6px;background:var(--s3);border-radius:100px;overflow:hidden}
+.score-fill{height:100%;background:var(--acc);border-radius:100px;width:0%;transition:width .6s}
+.score-num{font-size:13px;font-weight:700;color:var(--acc);min-width:40px;text-align:right}
+
+/* Exercise cards */
+.excard{background:white;border:1.5px solid var(--s3);border-radius:12px;margin-bottom:1.2rem;overflow:hidden}
+.excard-head{background:var(--s2);padding:7px 14px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);display:flex;justify-content:space-between;border-bottom:1px solid var(--s3)}
+.excard-body{padding:1rem 1.4rem}
+.excard-body p{font-size:14px;color:var(--ink2);margin-bottom:.8rem}
+.excard-body p:last-child{margin-bottom:0}
+
+/* Matching */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.8rem}
+.match-col{display:flex;flex-direction:column;gap:6px}
+.match-word{background:var(--al);border:1.5px solid rgba(26,106,82,.2);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--acc);text-align:center;cursor:grab;user-select:none;transition:all .12s}
+.match-word:hover{background:var(--acc);color:white;border-color:var(--acc)}
+.match-word.selected{background:var(--acc);color:white;border-color:var(--acc)}
+.match-word.matched{background:var(--okl);color:var(--ok);border-color:var(--ok);cursor:default}
+.match-word.wrong{background:var(--errl);color:var(--err);border-color:var(--err)}
+.match-def{background:white;border:1.5px solid var(--s3);border-radius:8px;padding:7px 11px;font-size:12.5px;color:var(--ink2);cursor:pointer;transition:all .12s}
+.match-def:hover{border-color:var(--acc);background:var(--al)}
+.match-def.matched{border-color:var(--ok);background:var(--okl);cursor:default}
+.match-def.wrong{border-color:var(--err);background:var(--errl)}
+
+/* Gap fill */
+.sent{font-size:14px;color:var(--ink2);line-height:1.8;margin-bottom:.7rem;padding:.5rem 0;border-bottom:1px solid var(--s2)}
+.sent:last-child{border-bottom:none;margin-bottom:0}
+.sent .num{font-weight:700;color:var(--acc);margin-right:4px}
+.gap{display:inline-block;border:none;border-bottom:2px solid var(--acc);background:transparent;font-family:var(--sans);font-size:14px;color:var(--ink);min-width:120px;padding:0 4px;outline:none;text-align:center;transition:border-color .15s}
+.gap:focus{border-bottom-color:var(--purple)}
+.gap.ok{border-bottom-color:var(--ok);color:var(--ok)}
+.gap.err{border-bottom-color:var(--err);color:var(--err)}
+
+/* Radio choice */
+.radios{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+.radio-pill{display:flex;align-items:center;gap:5px;cursor:pointer;padding:5px 12px;border-radius:100px;border:1.5px solid var(--s3);background:white;font-size:12.5px;color:var(--ink2);transition:all .12s;user-select:none}
+.radio-pill:hover{border-color:var(--acc);color:var(--acc)}
+.radio-pill input{display:none}
+.radio-pill.chosen{border-color:var(--acc);background:var(--al);color:var(--acc);font-weight:600}
+.radio-pill.ok{border-color:var(--ok);background:var(--okl);color:var(--ok);font-weight:600}
+.radio-pill.err{border-color:var(--err);background:var(--errl);color:var(--err)}
+
+/* Feedback inline */
+.fb{font-size:12px;border-radius:6px;padding:5px 10px;margin-top:5px;display:none;line-height:1.5}
+.fb.show{display:block}
+.fb.ok{background:var(--okl);color:var(--ok)}
+.fb.err{background:var(--errl);color:var(--err)}
+
+/* Check / answer buttons */
+.btn{font-family:var(--sans);font-size:12.5px;font-weight:600;padding:7px 20px;border-radius:100px;cursor:pointer;border:none;transition:all .12s}
+.btn-check{background:var(--acc);color:white}
+.btn-check:hover{background:#155740}
+.btn-ans{background:transparent;border:1.5px solid var(--s3);color:var(--ink3)}
+.btn-ans:hover{border-color:var(--acc);color:var(--acc)}
+.btn-row{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap}
+.answers{display:none;background:var(--okl);border:1px solid var(--ok);border-radius:8px;padding:.8rem 1rem;margin-top:.8rem;font-size:13px;color:var(--ok);line-height:1.8}
+.answers.show{display:block}
+.answers strong{color:var(--ink2)}
+
+/* Writing area */
+.write-area{width:100%;font-family:var(--sans);font-size:13.5px;color:var(--ink);background:white;border:1.5px solid var(--s3);border-radius:9px;padding:.8rem 1rem;resize:vertical;line-height:1.7;min-height:100px}
+.write-area:focus{outline:none;border-color:var(--acc)}
+
+/* Verity card */
+.verity-card{background:white;border:1.5px solid rgba(92,61,143,.25);border-radius:14px;overflow:hidden;margin-bottom:1.3rem}
+.verity-head{background:var(--purplel);border-bottom:1px solid rgba(92,61,143,.15);padding:8px 15px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);display:flex;justify-content:space-between}
+.verity-body{padding:1.1rem 1.4rem}
+.verity-body p{font-size:14px;color:var(--ink2);margin-bottom:.8rem}
+.verity-q{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:.6rem;line-height:1.5}
+.prompt-box{background:var(--purplel);border-left:3px solid var(--purple);border-radius:0 8px 8px 0;padding:.7rem 1rem;margin-bottom:.8rem}
+.prompt-box p{font-size:13.5px;color:var(--purple);font-weight:500;margin:0;line-height:1.6}
+
+/* Timer */
+.timer-wrap{display:flex;flex-direction:column;align-items:center;gap:5px}
+.timer-ring{position:relative;width:72px;height:72px}
+.timer-ring svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--s3);stroke-width:5}
+.ring-fg{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .9s linear, stroke .3s}
+.ring-fg.purple{stroke:var(--purple)}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink2)}
+.timer-btn{font-family:var(--sans);font-size:11px;font-weight:600;padding:4px 14px;border-radius:100px;border:1.5px solid var(--s3);background:white;color:var(--ink2);cursor:pointer;transition:all .12s;white-space:nowrap}
+.timer-btn:hover{background:var(--al);border-color:var(--acc);color:var(--acc)}
+.timer-btn.running{background:var(--errl);border-color:var(--err);color:var(--err)}
+.timer-btn.done{background:var(--okl);border-color:var(--ok);color:var(--ok)}
+.bottom-flex{display:flex;gap:16px;align-items:flex-start}
+.bottom-flex .main{flex:1}
+
+footer{border-top:1px solid var(--s3);padding:1.1rem 1.5rem;font-size:11px;color:var(--ink3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;max-width:900px;margin:0 auto}
+@media(max-width:620px){.match-grid{grid-template-columns:1fr}.nw{padding:0 .75rem}.bottom-flex{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="ey">Post-Assessment Practice · C1 · Caroline · 50 min</p>
+    <h1 class="h1">Review + <em>Verity</em></h1>
+    <p class="sub">Vocabulário corporativo, expressões de reunião, modal verbs passados, Present Perfect — e discussão sobre o livro Verity.</p>
+    <div class="timer-hero">
+      <span>⏱ Tempo total</span>
+      <span class="t" id="global-timer">50:00</span>
+      <button onclick="toggleGlobal()" id="global-btn" style="font-family:var(--sans);font-size:11px;font-weight:600;padding:3px 12px;border-radius:100px;border:1px solid rgba(26,106,82,.4);background:transparent;color:#7fdbc4;cursor:pointer">Start</button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nw">
+    <button class="tab on" onclick="go('t1',this)">Vocabulário  (~15 min)</button>
+    <button class="tab" onclick="go('t2',this)">Gramática (~10 min)</button>
+    <button class="tab" onclick="go('t3',this)">Verity (~25 min)</button>
+  </div>
+</nav>
+
+<!-- ===================== TAB 1 — VOCABULARY ===================== -->
+<div class="page on" id="t1">
+  <div class="tip warn">
+    <strong>Dica:</strong> Este vocabulário caiu no assessment. Se travar, pule e volte no final — você tem 15 minutos para esta seção.
+  </div>
+
+  <!-- PART A: Matching -->
+  <p class="sl">A — Matching: expressões de reunião</p>
+  <div class="excard">
+    <div class="excard-head"><span>Parte A</span><span>Conecte a expressão à definição correta</span></div>
+    <div class="excard-body">
+      <p style="font-size:12.5px;color:var(--ink3);margin-bottom:1rem">Clique numa expressão (esquerda), depois clique na definição correspondente (direita).</p>
+      <div class="match-grid">
+        <div class="match-col" id="words-col">
+          <div class="match-word" onclick="selectWord(this)" data-id="w1">pass on</div>
+          <div class="match-word" onclick="selectWord(this)" data-id="w2">bow out</div>
+          <div class="match-word" onclick="selectWord(this)" data-id="w3">keep in the loop</div>
+          <div class="match-word" onclick="selectWord(this)" data-id="w4">circle back</div>
+          <div class="match-word" onclick="selectWord(this)" data-id="w5">touch base</div>
+          <div class="match-word" onclick="selectWord(this)" data-id="w6">heads-down</div>
+          <div class="match-word" onclick="selectWord(this)" data-id="w7">move the needle</div>
+          <div class="match-word" onclick="selectWord(this)" data-id="w8">bandwidth</div>
+        </div>
+        <div class="match-col" id="defs-col">
+          <div class="match-def" onclick="selectDef(this)" data-id="w5">Make a quick, brief contact with someone</div>
+          <div class="match-def" onclick="selectDef(this)" data-id="w1">Decline to participate or take on a task</div>
+          <div class="match-def" onclick="selectDef(this)" data-id="w7">Make a significant impact or progress</div>
+          <div class="match-def" onclick="selectDef(this)" data-id="w3">Keep someone regularly updated on a situation</div>
+          <div class="match-def" onclick="selectDef(this)" data-id="w2">Withdraw from a responsibility or project gracefully</div>
+          <div class="match-def" onclick="selectDef(this)" data-id="w4">Return to a topic or discussion later</div>
+          <div class="match-def" onclick="selectDef(this)" data-id="w8">The capacity or time someone has to take on work</div>
+          <div class="match-def" onclick="selectDef(this)" data-id="w6">Fully focused on deep, uninterrupted work</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkMatch()">Verificar matching</button>
+        <button class="btn btn-ans" onclick="toggleEl('ans-a')">Mostrar gabarito</button>
+      </div>
+      <div class="answers" id="ans-a">
+        pass on = Decline to participate · bow out = Withdraw gracefully · keep in the loop = Keep someone updated · circle back = Return to a topic later · touch base = Make quick contact · heads-down = Fully focused · move the needle = Make significant progress · bandwidth = Capacity / time to take on work
+      </div>
+    </div>
+  </div>
+
+  <!-- PART B: Company types gap fill -->
+  <p class="sl">B — Tipos de empresa: complete as frases</p>
+  <div class="excard">
+    <div class="excard-head"><span>Parte B</span><span>Palavras: franchise · subsidiary · multinational · non-profit · Ltd · PLC</span></div>
+    <div class="excard-body">
+      <div class="sent"><span class="num">1.</span> JDE Peet&rsquo;s is a <input class="gap" id="g1" placeholder="________"> corporation — it operates in dozens of countries around the world.</div>
+      <div class="sent"><span class="num">2.</span> Café Pilão in Brazil functions as a <input class="gap" id="g2" placeholder="________"> of the global JDE Peet&rsquo;s group.</div>
+      <div class="sent"><span class="num">3.</span> A <input class="gap" id="g3" placeholder="________"> organisation reinvests all profits into its mission instead of distributing them to shareholders.</div>
+      <div class="sent"><span class="num">4.</span> When you buy into a <input class="gap" id="g4" placeholder="________">, you pay for the right to operate under a recognised brand name.</div>
+      <div class="sent"><span class="num">5.</span> In the UK, a private company is registered as <input class="gap" id="g5" placeholder="________">, meaning its shares are not traded publicly.</div>
+      <div class="sent"><span class="num">6.</span> A company listed on the London Stock Exchange must be a <input class="gap" id="g6" placeholder="________">, allowing the public to buy shares.</div>
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkGaps(['g1','g2','g3','g4','g5','g6'],['multinational','subsidiary','non-profit','franchise','Ltd','PLC'])">Verificar</button>
+        <button class="btn btn-ans" onclick="toggleEl('ans-b')">Mostrar gabarito</button>
+      </div>
+      <div class="answers" id="ans-b">
+        1. <strong>multinational</strong> &nbsp;2. <strong>subsidiary</strong> &nbsp;3. <strong>non-profit</strong> &nbsp;4. <strong>franchise</strong> &nbsp;5. <strong>Ltd</strong> &nbsp;6. <strong>PLC</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART C: Corporate vocab in context -->
+  <p class="sl">C — Vocabulário corporativo em contexto</p>
+  <div class="excard">
+    <div class="excard-head"><span>Parte C</span><span>Escolha a expressão correta</span></div>
+    <div class="excard-body">
+
+      <div class="sent">
+        <span class="num">1.</span> &ldquo;I don't have the _____ to take on that project right now — my plate is full until end of month.&rdquo;<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="c1" value="bandwidth"> bandwidth</label>
+          <label class="radio-pill"><input type="radio" name="c1" value="deliverables"> deliverables</label>
+          <label class="radio-pill"><input type="radio" name="c1" value="heads-down"> heads-down</label>
+        </div>
+        <div class="fb" id="fb-c1"></div>
+      </div>
+
+      <div class="sent">
+        <span class="num">2.</span> &ldquo;What are the key _____ for Q4? We need to align on what each team is responsible for.&rdquo;<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="c2" value="bandwidth"> bandwidth</label>
+          <label class="radio-pill"><input type="radio" name="c2" value="deliverables"> deliverables</label>
+          <label class="radio-pill"><input type="radio" name="c2" value="move the needle"> move the needle</label>
+        </div>
+        <div class="fb" id="fb-c2"></div>
+      </div>
+
+      <div class="sent">
+        <span class="num">3.</span> &ldquo;The campaign didn't really _____ — engagement went up by less than 1%.&rdquo;<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="c3" value="touch base"> touch base</label>
+          <label class="radio-pill"><input type="radio" name="c3" value="move the needle"> move the needle</label>
+          <label class="radio-pill"><input type="radio" name="c3" value="bow out"> bow out</label>
+        </div>
+        <div class="fb" id="fb-c3"></div>
+      </div>
+
+      <div class="sent">
+        <span class="num">4.</span> &ldquo;I'm going _____ this week to finish the brand report — please only message me if it's urgent.&rdquo;<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="c4" value="heads-down"> heads-down</label>
+          <label class="radio-pill"><input type="radio" name="c4" value="circling back"> circling back</label>
+          <label class="radio-pill"><input type="radio" name="c4" value="keeping in the loop"> keeping in the loop</label>
+        </div>
+        <div class="fb" id="fb-c4"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkRadios([{n:'c1',a:'bandwidth'},{n:'c2',a:'deliverables'},{n:'c3',a:'move the needle'},{n:'c4',a:'heads-down'}])">Verificar</button>
+        <button class="btn btn-ans" onclick="toggleEl('ans-c')">Mostrar gabarito</button>
+      </div>
+      <div class="answers" id="ans-c">
+        1. <strong>bandwidth</strong> &nbsp;2. <strong>deliverables</strong> &nbsp;3. <strong>move the needle</strong> &nbsp;4. <strong>heads-down</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 2 — GRAMMAR ===================== -->
+<div class="page" id="t2">
+  <div class="tip warn">
+    <strong>10 minutos</strong> para esta seção — foque nos dois pontos que mais apareceram no assessment: <strong>modal verbs passados</strong> e <strong>Present Perfect vs PPC</strong>.
+  </div>
+
+  <!-- PART D: Past Modals -->
+  <p class="sl">D — Past modal verbs</p>
+  <div class="excard">
+    <div class="excard-head"><span>Parte D</span><span>Complete com: should have · could have · might have · would have · must have</span></div>
+    <div class="excard-body">
+
+      <div class="sent"><span class="num">1.</span> The campaign flopped. We <input class="gap" id="g7" placeholder="________"> done more market research beforehand. <em style="font-size:12px;color:var(--ink3)">(it was a mistake not to)</em></div>
+      <div class="sent"><span class="num">2.</span> I&rsquo;m not sure, but David <input class="gap" id="g8" placeholder="________"> already seen the report before the meeting. <em style="font-size:12px;color:var(--ink3)">(uncertain possibility)</em></div>
+      <div class="sent"><span class="num">3.</span> Priya knew every detail without being briefed — she <input class="gap" id="g9" placeholder="________"> prepared thoroughly. <em style="font-size:12px;color:var(--ink3)">(logical deduction)</em></div>
+      <div class="sent"><span class="num">4.</span> With more time, we <input class="gap" id="g10" placeholder="________"> redesigned the entire packaging. <em style="font-size:12px;color:var(--ink3)">(unrealised ability)</em></div>
+      <div class="sent"><span class="num">5.</span> I knew the launch date was too tight — I <input class="gap" id="g11" placeholder="________"> raised it in the planning meeting. <em style="font-size:12px;color:var(--ink3)">(missed opportunity / regret)</em></div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkGaps(['g7','g8','g9','g10','g11'],['should have','might have','must have','could have','should have'])">Verificar</button>
+        <button class="btn btn-ans" onclick="toggleEl('ans-d')">Mostrar gabarito</button>
+      </div>
+      <div class="answers" id="ans-d">
+        1. <strong>should have</strong> &nbsp;2. <strong>might have</strong> &nbsp;3. <strong>must have</strong> &nbsp;4. <strong>could have</strong> &nbsp;5. <strong>should have</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART E: PP vs PPC -->
+  <p class="sl">E — Present Perfect vs Present Perfect Continuous</p>
+  <div class="excard">
+    <div class="excard-head"><span>Parte E</span><span>Escolha: Present Perfect (have done) ou Present Perfect Continuous (have been doing)</span></div>
+    <div class="excard-body">
+
+      <div class="sent">
+        <span class="num">1.</span> &ldquo;We ___ the brand brief three times this quarter and it still needs revisions.&rdquo;<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="e1" value="have revised"> have revised (PP)</label>
+          <label class="radio-pill"><input type="radio" name="e1" value="have been revising"> have been revising (PPC)</label>
+        </div>
+        <div class="fb" id="fb-e1"></div>
+      </div>
+
+      <div class="sent">
+        <span class="num">2.</span> &ldquo;I ___ on the Pilão campaign all morning and I&rsquo;m exhausted.&rdquo;<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="e2" value="have worked"> have worked (PP)</label>
+          <label class="radio-pill"><input type="radio" name="e2" value="have been working"> have been working (PPC)</label>
+        </div>
+        <div class="fb" id="fb-e2"></div>
+      </div>
+
+      <div class="sent">
+        <span class="num">3.</span> &ldquo;Caroline ___ just ___ the quarterly report to David.&rdquo;<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="e3" value="has sent"> has sent (PP)</label>
+          <label class="radio-pill"><input type="radio" name="e3" value="has been sending"> has been sending (PPC)</label>
+        </div>
+        <div class="fb" id="fb-e3"></div>
+      </div>
+
+      <div class="sent">
+        <span class="num">4.</span> &ldquo;How long ___ you ___ with the London team?&rdquo; (ongoing collaboration)<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="e4" value="have worked"> have worked (PP)</label>
+          <label class="radio-pill"><input type="radio" name="e4" value="have been working"> have been working (PPC)</label>
+        </div>
+        <div class="fb" id="fb-e4"></div>
+      </div>
+
+      <div class="sent">
+        <span class="num">5.</span> &ldquo;The team ___ three brand activations this year — all in the southeast.&rdquo;<br>
+        <div class="radios">
+          <label class="radio-pill"><input type="radio" name="e5" value="has launched"> has launched (PP)</label>
+          <label class="radio-pill"><input type="radio" name="e5" value="has been launching"> has been launching (PPC)</label>
+        </div>
+        <div class="fb" id="fb-e5"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkRadios([{n:'e1',a:'have revised'},{n:'e2',a:'have been working'},{n:'e3',a:'has sent'},{n:'e4',a:'have been working'},{n:'e5',a:'has launched'}])">Verificar</button>
+        <button class="btn btn-ans" onclick="toggleEl('ans-e')">Mostrar gabarito</button>
+      </div>
+      <div class="answers" id="ans-e">
+        1. <strong>have revised</strong> (completed specific action — 3 times) &nbsp;2. <strong>have been working</strong> (ongoing, explains tiredness) &nbsp;3. <strong>has sent</strong> (completed) &nbsp;4. <strong>have been working</strong> (duration/ongoing) &nbsp;5. <strong>has launched</strong> (completed, countable result)
+      </div>
+    </div>
+  </div>
+
+  <!-- PART F: Error correction -->
+  <p class="sl">F — Corrija os erros</p>
+  <div class="excard">
+    <div class="excard-head"><span>Parte F</span><span>Uma frase pode estar correta — ou ter um erro de modal ou tempo verbal</span></div>
+    <div class="excard-body">
+
+      <div class="sent"><span class="num">1.</span> &ldquo;She must have forgot to send the report.&rdquo; &rarr; Sua correção: <input class="gap" id="gf1" placeholder="________" style="min-width:200px"></div>
+      <div class="sent"><span class="num">2.</span> &ldquo;We have been launching the campaign last Tuesday.&rdquo; &rarr; <input class="gap" id="gf2" placeholder="________" style="min-width:200px"></div>
+      <div class="sent"><span class="num">3.</span> &ldquo;He could have been more prepared for the pitch.&rdquo; &rarr; <input class="gap" id="gf3" placeholder="Correct / ou escreva a correção" style="min-width:200px"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-ans" onclick="toggleEl('ans-f')">Mostrar gabarito</button>
+      </div>
+      <div class="answers" id="ans-f">
+        1. <strong>must have <em>forgotten</em></strong> (past participle) &nbsp;|&nbsp; 2. <strong>We launched</strong> (last Tuesday = specific past time → Simple Past) &nbsp;|&nbsp; 3. <strong>Correct ✓</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 3 — VERITY ===================== -->
+<div class="page" id="t3">
+  <div class="tip purple">
+    <strong>Verity</strong> — Colleen Hoover. Thriller psicológico. Nesta seção, Caroline vai contar a história, interpretar o livro e discutir suas teorias. Foco: <strong>fluência, coerência narrativa e vocabulário literário</strong>.
+  </div>
+
+  <!-- Summary writing -->
+  <p class="sl purple">G — Resuma a história</p>
+  <div class="verity-card">
+    <div class="verity-head"><span>Parte G — Produção escrita</span><span>⏱ ~5 min</span></div>
+    <div class="verity-body">
+      <p class="verity-q">Em inglês, escreva um parágrafo de 4 a 6 frases resumindo o enredo principal de <em>Verity</em>. Cubra: quem é Lowen, quem é Verity, o que Lowen encontra e qual é o núcleo do conflito.</p>
+      <div class="tip warn" style="margin-bottom:.8rem;font-size:12.5px"><strong>Vocabulário útil:</strong> ghost-write · manuscript · confess · unreliable narrator · ambiguous · suspicion · twist · reveal · motive</div>
+      <textarea class="write-area" placeholder="Write your summary here..."></textarea>
+    </div>
+  </div>
+
+  <!-- Interpretation questions -->
+  <p class="sl purple">H — Interpretação e análise</p>
+  <div class="verity-card">
+    <div class="verity-head"><span>Parte H — Perguntas de interpretação</span><span>⏱ ~8 min</span></div>
+    <div class="verity-body">
+      <div class="verity-q">1. The book has two possible endings depending on which document you believe. <strong>Which version do you believe — the manuscript or the letter?</strong> Justify your answer with at least two specific details from the story.</div>
+      <textarea class="write-area" placeholder="I believe... because..." style="margin-bottom:1rem"></textarea>
+
+      <div class="verity-q">2. Verity is described as an "unreliable narrator." <strong>What does this mean in literature, and how does Colleen Hoover use this technique throughout the book?</strong></div>
+      <textarea class="write-area" placeholder="An unreliable narrator is..." style="margin-bottom:1rem"></textarea>
+
+      <div class="verity-q">3. <strong>What do you think Jeremy knew — and when did he know it?</strong> Do you think he was a victim, a participant, or something in between?</div>
+      <textarea class="write-area" placeholder="I think Jeremy..."></textarea>
+    </div>
+  </div>
+
+  <!-- Speaking: Tell the story -->
+  <p class="sl purple">I — Speaking: conta a história</p>
+  <div class="verity-card">
+    <div class="verity-head"><span>Parte I — Produção oral</span><span>90s</span></div>
+    <div class="verity-body">
+      <div class="prompt-box">
+        <p>🎙 Imagine I haven&rsquo;t read <em>Verity</em>. Tell me the story in 90 seconds — without spoiling the ending. Make me want to read it.</p>
+      </div>
+      <div class="bottom-flex">
+        <div class="main">
+          <p style="font-size:12.5px;color:var(--ink3);margin-bottom:.5rem"><strong>Sentence starters:</strong></p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.7rem">
+            <span style="font-size:12px;padding:4px 11px;border-radius:100px;background:var(--purplel);color:var(--purple);border:1px solid rgba(92,61,143,.15)">The story revolves around…</span>
+            <span style="font-size:12px;padding:4px 11px;border-radius:100px;background:var(--purplel);color:var(--purple);border:1px solid rgba(92,61,143,.15)">What makes it so unsettling is…</span>
+            <span style="font-size:12px;padding:4px 11px;border-radius:100px;background:var(--purplel);color:var(--purple);border:1px solid rgba(92,61,143,.15)">At the heart of the plot…</span>
+            <span style="font-size:12px;padding:4px 11px;border-radius:100px;background:var(--purplel);color:var(--purple);border:1px solid rgba(92,61,143,.15)">The tension builds when…</span>
+          </div>
+          <textarea class="write-area" rows="2" placeholder="Palavras-chave para usar..."></textarea>
+        </div>
+        <div class="timer-wrap">
+          <div class="timer-ring">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle class="ring-bg" cx="36" cy="36" r="30"/>
+              <circle class="ring-fg purple" id="ring-i" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-num" id="num-i">90</div>
+          </div>
+          <button class="timer-btn" id="btn-i" onclick="startTimer('i',90)">Iniciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discussion: film & theories -->
+  <p class="sl purple">J — Discussão livre</p>
+  <div class="verity-card">
+    <div class="verity-head"><span>Parte J — Conversa com a professora</span><span>⏱ ~8 min</span></div>
+    <div class="verity-body">
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:1rem">Discuta as perguntas abaixo com a professora. Não precisa escrever — fale!</p>
+
+      <div class="prompt-box" style="margin-bottom:.7rem">
+        <p>📽 A <em>Verity</em> movie adaptation has been in development. <strong>How do you think the ambiguous ending should be handled on screen?</strong> Would you keep both versions, choose one, or change it entirely?</p>
+      </div>
+      <div class="prompt-box" style="margin-bottom:.7rem">
+        <p>🎭 <strong>What do you think about Lowen as a character?</strong> Is she sympathetic? Did she make the right choices? Would you have done the same?</p>
+      </div>
+      <div class="prompt-box" style="margin-bottom:.7rem">
+        <p>📚 <strong>Colleen Hoover writes in a way that makes you feel guilty for enjoying dark content.</strong> How did the book make you feel? Did you feel manipulated — in a good or bad way?</p>
+      </div>
+      <div class="prompt-box">
+        <p>💭 <strong>If you were writing the sequel:</strong> where would the story go? What questions from the original would you answer — and what would you leave open?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Post-Assessment Practice · C1 · Caroline Kishibe</span>
+  <span>Vocabulário corporativo · Modal verbs passados · PP vs PPC · Verity</span>
+</footer>
+
+<script>
+// ---- GLOBAL TIMER ----
+var gSecs = 50 * 60;
+var gInterval = null;
+function toggleGlobal() {
+  var btn = document.getElementById("global-btn");
+  if (gInterval) {
+    clearInterval(gInterval);
+    gInterval = null;
+    btn.textContent = "Resume";
+    return;
+  }
+  btn.textContent = "Pause";
+  gInterval = setInterval(function() {
+    if (gSecs <= 0) {
+      clearInterval(gInterval);
+      document.getElementById("global-timer").textContent = "00:00";
+      return;
+    }
+    gSecs--;
+    var m = Math.floor(gSecs / 60);
+    var s = gSecs % 60;
+    document.getElementById("global-timer").textContent =
+      (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }, 1000);
+}
+
+// ---- TAB NAV ----
+function go(id, btn) {
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("on"); });
+  document.querySelectorAll(".tab").forEach(function(b){ b.classList.remove("on"); });
+  document.getElementById(id).classList.add("on");
+  btn.classList.add("on");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// ---- TOGGLE EL ----
+function toggleEl(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle("show");
+}
+
+// ---- MATCHING ----
+var selectedWord = null;
+function selectWord(el) {
+  if (el.classList.contains("matched")) return;
+  document.querySelectorAll(".match-word.selected").forEach(function(w){ w.classList.remove("selected"); });
+  selectedWord = el;
+  el.classList.add("selected");
+}
+function selectDef(el) {
+  if (!selectedWord || el.classList.contains("matched")) return;
+  if (selectedWord.dataset.id === el.dataset.id) {
+    selectedWord.classList.remove("selected");
+    selectedWord.classList.add("matched");
+    el.classList.add("matched");
+    selectedWord = null;
+  } else {
+    selectedWord.classList.add("wrong");
+    el.classList.add("wrong");
+    setTimeout(function() {
+      if (selectedWord) selectedWord.classList.remove("wrong", "selected");
+      el.classList.remove("wrong");
+      selectedWord = null;
+    }, 800);
+  }
+}
+function checkMatch() {
+  var allW = document.querySelectorAll(".match-word");
+  var allD = document.querySelectorAll(".match-def");
+  allW.forEach(function(w){ if (!w.classList.contains("matched")) w.classList.add("wrong"); });
+  allD.forEach(function(d){ if (!d.classList.contains("matched")) d.classList.add("wrong"); });
+  setTimeout(function(){
+    document.querySelectorAll(".match-word.wrong").forEach(function(w){ w.classList.remove("wrong"); });
+    document.querySelectorAll(".match-def.wrong").forEach(function(d){ d.classList.remove("wrong"); });
+  }, 1200);
+}
+
+// ---- GAP FILL ----
+function checkGaps(ids, answers) {
+  ids.forEach(function(id, i) {
+    var el = document.getElementById(id);
+    var val = el.value.trim().toLowerCase();
+    var ans = answers[i].toLowerCase();
+    el.classList.remove("ok","err");
+    if (val === ans) { el.classList.add("ok"); }
+    else { el.classList.add("err"); }
+  });
+}
+
+// ---- RADIO ----
+function checkRadios(pairs) {
+  pairs.forEach(function(p) {
+    var pills = document.querySelectorAll("input[name='" + p.n + "']");
+    pills.forEach(function(inp) {
+      var label = inp.parentElement;
+      label.classList.remove("ok","err","chosen");
+      if (inp.checked) {
+        if (inp.value === p.a) { label.classList.add("ok"); }
+        else { label.classList.add("err"); }
+      }
+    });
+    var fbEl = document.getElementById("fb-" + p.n);
+    if (fbEl) {
+      var checked = document.querySelector("input[name='" + p.n + "']:checked");
+      if (checked) {
+        if (checked.value === p.a) {
+          fbEl.textContent = "✓ Correct!";
+          fbEl.className = "fb ok show";
+        } else {
+          fbEl.textContent = "✗ The correct answer is: " + p.a;
+          fbEl.className = "fb err show";
+        }
+      }
+    }
+  });
+}
+
+// ---- RADIO PILL UI ----
+document.querySelectorAll(".radio-pill").forEach(function(label) {
+  label.addEventListener("click", function() {
+    var name = label.querySelector("input").getAttribute("name");
+    document.querySelectorAll("input[name='" + name + "']").forEach(function(inp) {
+      inp.parentElement.classList.remove("chosen","ok","err");
+    });
+    label.classList.add("chosen");
+  });
+});
+
+// ---- SPEAKING TIMER ----
+var timers = {};
+function startTimer(id, total) {
+  var btn = document.getElementById("btn-" + id);
+  var num = document.getElementById("num-" + id);
+  var ring = document.getElementById("ring-" + id);
+  var circ = 188.5;
+
+  if (timers[id]) {
+    clearInterval(timers[id]);
+    timers[id] = null;
+    btn.className = "timer-btn";
+    btn.textContent = "Iniciar";
+    num.textContent = total;
+    ring.style.strokeDashoffset = "0";
+    ring.style.stroke = "var(--purple)";
+    return;
+  }
+
+  var remaining = total;
+  btn.className = "timer-btn running";
+  btn.textContent = "Parar";
+
+  timers[id] = setInterval(function() {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(timers[id]);
+      timers[id] = null;
+      num.textContent = "0";
+      ring.style.strokeDashoffset = circ.toString();
+      ring.style.stroke = "var(--ok)";
+      btn.className = "timer-btn done";
+      btn.textContent = "Feito";
+      return;
+    }
+    num.textContent = remaining;
+    ring.style.strokeDashoffset = (circ * (1 - remaining / total)).toString();
+    if (remaining <= 10) { ring.style.stroke = "var(--err)"; }
+  }, 1000);
+}
+</script>
+</body>
+</html>
